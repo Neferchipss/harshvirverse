@@ -242,7 +242,14 @@
       body.append(el("h3", "", feat.title));
       const sub = [feat.credit, feat.meta].filter(Boolean).join(" · ");
       if (sub) body.append(el("p", "featured-film-meta", sub));
+      if (feat.tagline) body.append(el("p", "featured-film-tagline", feat.tagline));
       if (feat.description) body.append(el("p", "", feat.description));
+      const tags = Array.isArray(feat.tags) ? feat.tags.map((x) => String(x).trim()).filter(Boolean) : [];
+      if (tags.length) {
+        const row = el("p", "featured-film-tags");
+        tags.forEach((tag) => row.append(el("span", "chip", tag)));
+        body.append(row);
+      }
       body.append(el("span", "featured-film-go", (feat.cta || "Watch") + " →"));
       card.append(media, body);
       b.append(hd, card);

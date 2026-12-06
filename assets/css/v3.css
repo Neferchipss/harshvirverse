@@ -345,6 +345,12 @@ a.tile:hover h3 { color: var(--accent-2); }
 .featured-film-body > p:not(.featured-film-meta) { color: #c9ccd2; font-size: 17px; line-height: 1.55; max-width: 38ch; }
 .featured-film-go { margin-top: auto; padding-top: 8px; font: 600 12px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); }
 
+.featured-film-tagline { font: 600 16px/1.4 var(--font); color: var(--text); }
+.featured-film-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.featured-film-tags .chip { color: var(--muted); border-color: var(--line-2); }
+
+
+
 /* ---------- Narrow windows: nothing breaks (desktop is the target) ---------- */
 @media (max-width: 1180px) {
   .brand span { display: none; }

@@ -60,14 +60,20 @@
   "featured": {
     "eyebrow": "Featured",
     "title": "Industry Work",
-    "kicker": "New work",
-    "description": "A new short by Harshvir Wankhade, published on Rhymeverse on 6 December 2026. Watch it here — and get in touch if you’d like to work together.",
+    "kicker": "3D Product Film",
+    "description": "A festive, Diwali-style product film features a Haldiram's Bhujia pack spilling sev among diyas, marigolds and mithai. The reel also moves through packaging, a cinema-snack splash, and exploded mechanical assemblies — cinematic lighting and careful look-dev.",
     "credit": "Harshvir Wankhade / Rhymeverse",
     "meta": "1:46",
     "href": "industry-work/",
     "image": "industry-work/poster.jpg",
     "cta": "Watch Industry Work",
-    "youtube": "https://www.youtube.com/watch?v=XHz98DBchmc"
+    "youtube": "https://www.youtube.com/watch?v=XHz98DBchmc",
+    "tagline": "Cinematic 3D for products you can almost taste — and machines you can almost take apart.",
+    "tags": [
+      "3D Product Film",
+      "Lighting & Look-dev",
+      "Festive CG"
+    ]
   },
   "sections": [
     {
@@ -309,10 +315,10 @@
       "items": [
         {
           "title": "Industry Work",
-          "subtitle": "Featured short",
+          "subtitle": "3D Product Film",
           "meta": "Rhymeverse · 1:46",
           "tag": "Featured",
-          "description": "A new short by Harshvir Wankhade, published on Rhymeverse on 6 December 2026.",
+          "description": "Cinematic 3D for products you can almost taste — and machines you can almost take apart.",
           "image": "industry-work/poster.jpg",
           "link": "industry-work/",
           "play": "yes"
