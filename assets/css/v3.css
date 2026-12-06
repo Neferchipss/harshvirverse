@@ -324,16 +324,43 @@ a.tile:hover h3 { color: var(--accent-2); }
 /* ---------- Motion preferences ---------- */
 /* v4.3: reduced-motion overrides removed (owner wants the effects on every machine) */
 
+
+/* Featured film on the homepage (priority listing) */
+.featured-film {
+  display: grid; grid-template-columns: 1.45fr 1fr;
+  border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(160deg, #1b1c22, #131418);
+  box-shadow: 0 0 0 1px var(--line);
+  transition: box-shadow .35s, transform .45s var(--ease);
+}
+.featured-film:hover { box-shadow: 0 0 0 1px #ffa03399, 0 30px 60px -28px #000; transform: translateY(-4px); }
+.featured-film-media { position: relative; min-height: 340px; background: var(--panel-2); overflow: hidden; }
+.featured-film-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), filter .5s; }
+.featured-film:hover .featured-film-media img { transform: scale(1.05); filter: saturate(1.1); }
+.featured-film-media .work-play { left: 22px; bottom: 22px; }
+.featured-film:hover .work-play { transform: scale(1.1); box-shadow: 0 0 0 10px #ff7a1a24; }
+.featured-film-body { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 36px 40px; }
+.featured-film-body h3 { font: 700 clamp(28px, 3vw, 40px)/1.05 var(--display); font-stretch: 108%; letter-spacing: -.02em; }
+.featured-film-meta { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.featured-film-body > p:not(.featured-film-meta) { color: #c9ccd2; font-size: 17px; line-height: 1.55; max-width: 38ch; }
+.featured-film-go { margin-top: auto; padding-top: 8px; font: 600 12px/1 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); }
+
 /* ---------- Narrow windows: nothing breaks (desktop is the target) ---------- */
 @media (max-width: 1180px) {
   .brand span { display: none; }
   .nav-link { padding: 0 9px; font-size: 13px; }
   .topbar { gap: var(--s3); }
+  .nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-cta { position: relative; z-index: 2; background: #1d1d20; }
+  .inner .nav-cta { background: #121317ee; }
 }
 @media (max-width: 900px) {
   .topbar { overflow-x: auto; }
   .home.rig .stage-caption { left: var(--gutter); bottom: 150px; }
-  .work-cards, .bay-row, .class-cards, .contact-card { grid-template-columns: 1fr; }
+  .work-cards, .bay-row, .class-cards, .contact-card, .featured-film { grid-template-columns: 1fr; }
+  .featured-film-media { aspect-ratio: 20 / 11; min-height: 0; }
+  .featured-film-body { padding: 26px; }
   .work-card:first-child { grid-row: auto; }
   .cred-names { display: none; }
   .bay-card { grid-template-columns: 1fr; }

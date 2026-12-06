@@ -2,3 +2,6 @@ source/
 _mobile.html
 shots/
 *.mp4
+
+# Self-hosted featured film (GitHub Pages)
+!industry-work/**/*.mp4

@@ -35,6 +35,16 @@
   };
   const pageUrl = (id) => href(`page.html?s=${encodeURIComponent(id)}`);
   const external = (a, url) => { a.href = url; a.target = "_blank"; a.rel = "noopener"; };
+  const isInternal = (url) => {
+    if (!url) return false;
+    if (/^(mailto|tel):/i.test(url)) return false;
+    if (/^(https?:)?\/\//i.test(url)) {
+      try { return new URL(url, location.href).origin === location.origin; }
+      catch (_) { return false; }
+    }
+    return true;
+  };
+  const wantsPlay = (it) => it && (it.play === true || /^(yes|true)$/i.test(String(it.play || "")));
 
   async function loadContent() {
     if (preview) {
@@ -71,12 +81,20 @@
     };
     const navLinks = links.filter((l) => l.id !== "home" && l.id !== "contact")
       .map((l, i) => ({ ...l, i })).sort((a, b) => rank(a) - rank(b) || a.i - b.i);
+    const filmHref = (c.featured && c.featured.href) ? c.featured.href : "industry-work/";
+    const filmLabel = (c.featured && c.featured.title) ? c.featured.title : "Industry Work";
+    const filmLink = { id: "industry-work", label: filmLabel, url: href(filmHref) };
+    const portIdx = navLinks.findIndex((l) => l.id === "portfolio");
+    if (portIdx >= 0) navLinks.splice(portIdx + 1, 0, filmLink);
+    else navLinks.unshift(filmLink);
     const nav = $("#rail");
     nav.className = "nav";
     const mk = (l, cls) => {
-      const a = el("a", [cls, l.id === current ? "active" : "", l.shop ? "shop-link" : ""].filter(Boolean).join(" "));
+      const filmHere = l.id === "industry-work" && /(?:^|\/)industry-work\/?$/.test(location.pathname);
+      const on = l.id === current || filmHere;
+      const a = el("a", [cls, on ? "active" : "", l.shop ? "shop-link" : ""].filter(Boolean).join(" "));
       a.href = l.url;
-      if (l.id === current) a.setAttribute("aria-current", "page");
+      if (on) a.setAttribute("aria-current", "page");
       a.append(el("span", "", l.label));
       return a;
     };
@@ -196,6 +214,41 @@
       return b;
     };
 
+    // featured film — priority listing at the top of the work area
+    const feat = c.featured;
+    if (feat && feat.title && feat.href) {
+      const b = el("section", "home-block featured-block");
+      b.setAttribute("aria-label", feat.eyebrow || "Featured");
+      const hd = el("div", "home-block-head reveal");
+      const left = el("div");
+      left.append(el("p", "eyebrow", feat.eyebrow || "Featured"), el("h2", "", feat.title));
+      hd.append(left);
+      const more = el("a", "link-cta", feat.cta || "Watch");
+      more.href = href(feat.href);
+      hd.append(more);
+      const card = el("a", "featured-film reveal");
+      card.href = href(feat.href);
+      card.setAttribute("aria-label", feat.cta ? `${feat.cta}: ${feat.title}` : feat.title);
+      const media = el("div", "featured-film-media");
+      if (feat.image) {
+        const img = el("img");
+        img.alt = feat.title;
+        later(img, feat.image);
+        media.append(img);
+      }
+      media.append(el("span", "work-play", "▶"));
+      const body = el("div", "featured-film-body");
+      if (feat.kicker) body.append(el("span", "chip", feat.kicker));
+      body.append(el("h3", "", feat.title));
+      const sub = [feat.credit, feat.meta].filter(Boolean).join(" · ");
+      if (sub) body.append(el("p", "featured-film-meta", sub));
+      if (feat.description) body.append(el("p", "", feat.description));
+      body.append(el("span", "featured-film-go", (feat.cta || "Watch") + " →"));
+      card.append(media, body);
+      b.append(hd, card);
+      out.push(b);
+    }
+
     // selected work
     const work = byLayout("grid");
     const workItems = work ? visible(work.items).slice(0, 3) : [];
@@ -303,15 +356,20 @@
   function workCard(it, i) {
     const video = embedUrl(it.link);
     const a = el(it.link ? "a" : "div", "work-card reveal");
-    if (it.link) external(a, it.link);
+    if (it.link) {
+      if (isInternal(it.link) && !video) a.href = href(it.link);
+      else external(a, it.link);
+    }
     const m = el("div", "work-media");
     const src = pics(it)[0];
     if (src) { const img = el("img"); img.alt = it.title; later(img, src); m.append(img); }
-    if (video) {
+    if (video || wantsPlay(it)) {
       m.append(el("span", "work-play", "▶"));
       a.dataset.cursor = "Play";
-      a.addEventListener("click", (e) => { e.preventDefault(); videoBox(video, it.title); });
-      if (finePointer && !reduceMotion) hoverPreview(a, m, it.link);
+      if (video) {
+        a.addEventListener("click", (e) => { e.preventDefault(); videoBox(video, it.title); });
+        if (finePointer && !reduceMotion) hoverPreview(a, m, it.link);
+      }
     }
     m.append(el("span", "work-idx", String(i + 1).padStart(2, "0")));
     const cap = el("div", "work-cap");
@@ -1138,7 +1196,8 @@
       const tile = el(it.link ? "a" : "div", "tile reveal");
       tile.dataset.cat = it.subtitle || "";
       if (it.link) {
-        external(tile, it.link);
+        if (isInternal(it.link) && !video) tile.href = href(it.link);
+        else external(tile, it.link);
         tile.dataset.cursor = video ? "Play" : "Open";
         if (video) tile.addEventListener("click", (e) => { e.preventDefault(); videoBox(video, it.title); });
       }
