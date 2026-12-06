@@ -3,7 +3,7 @@
 Branch only. Does **not** merge to `main` / live harshvirverse.com until Harshvir says publish.
 Does **not** change Asset Bay products, shop content, UPI, contact email, Harshvir Run, or analytics.
 
-- New shareable page: `/industry-work/` with a self-hosted MP4, poster, Watch on YouTube, and Gmail hire CTA.
+- New shareable page: `/industry-work/` with a self-hosted MP4, poster, and Gmail hire CTA.
 - Homepage gets a Featured “Industry Work” block at the top of the work area; the film is the first Portfolio card (links to the page, not a lightbox).
 - “Industry Work” is also in the main nav (after Portfolio).
 - Sitemap lists the page at priority 0.9.

@@ -62,12 +62,11 @@
     "title": "Industry Work",
     "kicker": "3D Product Film",
     "description": "A festive, Diwali-style product film features a Haldiram's Bhujia pack spilling sev among diyas, marigolds and mithai. The reel also moves through packaging, a cinema-snack splash, and exploded mechanical assemblies — cinematic lighting and careful look-dev.",
-    "credit": "Harshvir Wankhade / Rhymeverse",
+    "credit": "Harshvir Wankhade",
     "meta": "1:46",
     "href": "industry-work/",
     "image": "industry-work/poster.jpg",
     "cta": "Watch Industry Work",
-    "youtube": "https://www.youtube.com/watch?v=XHz98DBchmc",
     "tagline": "Cinematic 3D for products you can almost taste — and machines you can almost take apart.",
     "tags": [
       "3D Product Film",
@@ -316,7 +315,7 @@
         {
           "title": "Industry Work",
           "subtitle": "3D Product Film",
-          "meta": "Rhymeverse · 1:46",
+          "meta": "1:46",
           "tag": "Featured",
           "description": "Cinematic 3D for products you can almost taste — and machines you can almost take apart.",
           "image": "industry-work/poster.jpg",
